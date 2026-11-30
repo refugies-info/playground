@@ -113,8 +113,6 @@ export interface GetDocumentsParams {
   origin?: string | null;
   /** Content families to hide, keys of EXCLUDED_CONTENT_TITLE_PATTERNS; unknown keys are ignored. */
   excludedContent?: string[];
-  /** Include large markdown/json fields. Used by /workflow preview drawer only. */
-  includePreviewFields?: boolean;
 }
 
 export async function getDocuments(params: GetDocumentsParams) {
@@ -137,7 +135,6 @@ export async function getDocuments(params: GetDocumentsParams) {
     modalitesEntreesSorties,
     origin,
     excludedContent = [],
-    includePreviewFields = false,
   } = params;
 
   const cookieStore = await cookies();
@@ -146,12 +143,7 @@ export async function getDocuments(params: GetDocumentsParams) {
   // Use the enriched view - single query with all needed data
   let query = supabase
     .from("workflows_enriched")
-    .select(
-      includePreviewFields
-        ? `${DOCUMENT_LIST_SELECT},${DOCUMENT_PREVIEW_FIELDS_SELECT}`
-        : DOCUMENT_LIST_SELECT,
-      { count: "exact" },
-    );
+    .select(DOCUMENT_LIST_SELECT, { count: "exact" });
 
   // Apply filters
   if (complianceStatus) {
@@ -309,37 +301,10 @@ export async function getDocuments(params: GetDocumentsParams) {
         return null;
       }
 
-      // Keep list rows light by default: full content and merged metadata are
-      // fetched only on detail pages, or explicitly for the /workflow preview
-      // drawer. Selecting large markdown/json fields on /documents causes
-      // PostgREST to serialize tens of MB on staging dumps and can hit the role
-      // statement_timeout.
-      const ingestionMetadata = includePreviewFields
-        ? ((item.ingestion_metadata as Metadata) ?? {})
+      const metadata: Metadata = item.external_id
+        ? { id: item.external_id }
         : {};
-      const editorialMetadata = includePreviewFields
-        ? ((item.editorial_metadata as Metadata) ?? {})
-        : {};
-      const metadata: Metadata = includePreviewFields
-        ? {
-            ...ingestionMetadata,
-            ...editorialMetadata,
-          }
-        : item.external_id
-          ? { id: item.external_id }
-          : {};
-
-      // Preserve critical identifiers when preview metadata is selected.
-      if (includePreviewFields) {
-        if (ingestionMetadata.id) metadata.id = ingestionMetadata.id;
-        if (ingestionMetadata.structure_id) {
-          metadata.structure_id = ingestionMetadata.structure_id;
-        }
-      }
-
-      const content = includePreviewFields
-        ? item.editorial_markdown || item.ingestion_markdown || ""
-        : "";
+      const content = "";
 
       // Parse publication info from JSONB
       const latestPublication = item.latest_publication as {
