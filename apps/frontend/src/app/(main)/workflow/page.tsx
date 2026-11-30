@@ -79,7 +79,6 @@ export default async function WorkflowPage(props: PageProps) {
         ...filters,
         excludedContent: filters.excludedContent.split(","),
         searchInContent: true, // texte étendu : titre, structure, commune, id + markdown
-        includePreviewFields: true,
       }),
       getLatestIngestionRun(ingestionSource),
     ]);
