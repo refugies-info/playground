@@ -18,6 +18,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { getCurrentUser } from "../lib/auth";
 import { normalizeMarkdown } from "../lib/markdown/normalizeMarkdown";
+import { getDocumentById } from "./documents";
 import { verifyWorkflowPermission } from "./permission-helper";
 
 // Debug logging to verify workflow imports
@@ -384,4 +385,8 @@ export async function getMetadataRunStatus(
     logger.error({ error, runId }, "Failed to read metadata run status");
     return { error: "Statut du run indisponible" };
   }
+}
+
+export async function getDocumentPreviewAction(id: string) {
+  return getDocumentById(id);
 }

@@ -21,6 +21,7 @@ import type { IngestionRunSummary } from "@/lib/ingestion-run";
 import type { IngestionSource } from "@/lib/ingestion-source";
 import { WORKFLOW_FILTERS_COOKIE } from "@/lib/search-params";
 import { createClient } from "@/lib/supabase/client";
+import { getDocumentPreviewAction } from "@/services/document-actions";
 import { inProgressColumns } from "./columns";
 import { DocumentPreviewDrawer } from "./document-preview-drawer";
 import { LatestIngestionRunCard } from "./latest-ingestion-run-card";
@@ -256,9 +257,14 @@ export function WorkflowClient(props: WorkflowClientProps) {
     updateFilters(updates);
   };
 
-  const handleOpenDrawer = (doc: Document) => {
+  const handleOpenDrawer = async (doc: Document) => {
     setSelectedDocument(doc);
     setIsDrawerOpen(true);
+    const fullDocument = await getDocumentPreviewAction(doc.id);
+    if (!fullDocument) return;
+    setSelectedDocument((current) =>
+      current?.id === doc.id ? fullDocument : current,
+    );
   };
 
   const handleRunIngestion = async () => {
