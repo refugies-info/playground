@@ -55,8 +55,9 @@ overrides:
   lodash: 4.18.1
   devalue: 5.9.3
   minimatch@5: 5.1.8
-  minimatch@9: 11.0.4
-  minimatch@10: 11.0.4
+  minimatch@9: 11.0.7
+  minimatch@10: 11.0.7
+  "minimatch@>=11.0.0 <=11.0.6": 11.0.7
   undici@7: 7.30.1
   nanoid@3: 3.3.18
   nanoid@5: 5.1.16
@@ -67,8 +68,8 @@ overrides:
   piscina@4: 4.9.4
   linkify-it@5: 5.0.2
   fast-uri@3: 3.1.9
-  glob@10: 14.0.3
-  glob@13: 14.0.3
+  glob@10: 14.0.6
+  glob@13: 14.0.6
   smol-toml@1: 1.9.1
   body-parser@2: 2.4.0
   zod@4: 4.6.7
