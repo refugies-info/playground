@@ -38,6 +38,12 @@ export const listRiWidgetConfigs = () =>
 export const getRiWidgetConfigById = (id: string) =>
   riWebhookRequest<WidgetConfig>(`${WIDGET_CONFIG_PATH}/${id}`);
 
+/** Event totals keyed by event type, or "filterApply:<filter>" for the filter bar */
+export type WidgetStats = Partial<Record<string, number>>;
+
+export const getRiWidgetStats = (id: string) =>
+  riWebhookRequest<WidgetStats>(`${WIDGET_CONFIG_PATH}/${id}/stats`);
+
 export const createRiWidgetConfig = (
   email: string,
   widgetConfig: WidgetConfigFields,

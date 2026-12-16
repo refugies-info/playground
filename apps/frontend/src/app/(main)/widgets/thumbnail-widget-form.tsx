@@ -90,7 +90,6 @@ export function ThumbnailWidgetForm({
       isDeletable={isDeletable}
       title={values.internalTitle.trim() || "Widget sans titre"}
       typeLabel={WIDGET_TYPE_LABELS.thumbnail}
-      widgetHref={`/widgets/${widgetId}`}
       saveStatus={saveStatus}
       onSave={markEdited}
       embedUrl={

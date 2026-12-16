@@ -10,6 +10,7 @@ import {
 } from "@/services/widget-config-actions";
 import { ListWidgetForm } from "../list-widget-form";
 import { ThumbnailWidgetForm } from "../thumbnail-widget-form";
+import { WidgetLoadError } from "../widget-load-error";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -22,12 +23,7 @@ export default async function WidgetPage(props: PageProps) {
   const { id } = await props.params;
   const result = await getWidgetConfigAction(id);
   if (!result.success) {
-    return (
-      <div className="flex flex-col gap-4 p-10">
-        <h1 className="text-[40px] font-bold leading-[1.2]">Widget</h1>
-        <p role="alert">{result.error}</p>
-      </div>
-    );
+    return <WidgetLoadError message={result.error} />;
   }
 
   const widget = result.data;
