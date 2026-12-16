@@ -95,7 +95,6 @@ export function ListWidgetForm({
       isDeletable={isDeletable}
       title={values.internalTitle.trim() || "Widget sans titre"}
       typeLabel={WIDGET_TYPE_LABELS.list}
-      widgetHref={`/widgets/${widgetId}`}
       saveStatus={saveStatus}
       onSave={markEdited}
       embedUrl={

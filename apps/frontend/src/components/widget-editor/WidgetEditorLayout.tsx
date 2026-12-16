@@ -7,7 +7,10 @@ import { Badge, Button } from "@playground/ui/primitives";
 import Link from "next/link";
 import { type ComponentProps, useState } from "react";
 import type { WidgetDisplayedStatus } from "@/lib/widget-list";
-import { WidgetEditorNavigation } from "./WidgetEditorNavigation";
+import {
+  WidgetEditorNavigation,
+  type WidgetEditorTab,
+} from "./WidgetEditorNavigation";
 import { WidgetEmbedPopover } from "./WidgetEmbedPopover";
 import { WidgetPreviewPanel } from "./WidgetPreviewPanel";
 
@@ -17,9 +20,9 @@ interface WidgetEditorLayoutProps {
   isDeletable: boolean;
   title: string;
   typeLabel: string;
-  widgetHref: string;
-  saveStatus: ComponentProps<typeof SaveIndicator>["status"];
-  onSave: () => void;
+  activeTab?: WidgetEditorTab;
+  saveStatus?: ComponentProps<typeof SaveIndicator>["status"];
+  onSave?: () => void;
   previewSrc?: string;
   embedUrl?: string;
   children: React.ReactNode;
@@ -31,7 +34,7 @@ export function WidgetEditorLayout({
   isDeletable,
   title,
   typeLabel,
-  widgetHref,
+  activeTab = "widget",
   saveStatus,
   onSave,
   previewSrc,
@@ -56,7 +59,9 @@ export function WidgetEditorLayout({
                 <RiArrowLeftSLine className="h-4 w-4" />
               </Button>
             </Link>
-            <SaveIndicator status={saveStatus} onSave={onSave} />
+            {saveStatus && onSave && (
+              <SaveIndicator status={saveStatus} onSave={onSave} />
+            )}
           </>
         }
         right={embedUrl && <WidgetEmbedPopover embedUrl={embedUrl} />}
@@ -72,7 +77,7 @@ export function WidgetEditorLayout({
       <div className="flex flex-1 flex-row">
         <WidgetEditorNavigation
           widgetId={widgetId}
-          widgetHref={widgetHref}
+          activeTab={activeTab}
           displayedStatus={displayedStatus}
           isDeletable={isDeletable}
         />
@@ -80,7 +85,10 @@ export function WidgetEditorLayout({
             makes up for the navigation so the form stays centred on the page */}
         <div
           className={cn(
-            "min-w-0 flex-1 bg-(--background-contrast-info) p-10 transition-[padding] duration-300",
+            "min-w-0 flex-1 p-10 transition-[padding] duration-300",
+            activeTab === "stats"
+              ? "bg-white"
+              : "bg-(--background-contrast-info)",
             !isPreviewShown && "pr-65",
           )}
         >

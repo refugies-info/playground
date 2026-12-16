@@ -19,14 +19,17 @@ import {
   deleteRiWidgetConfig,
   getRiDispositifsByIds,
   getRiWidgetConfigById,
+  getRiWidgetStats,
   listRiWidgetConfigs,
   searchRiDispositifs,
   updateRiWidgetConfig,
+  type WidgetStats,
 } from "./ri/widget-configs";
 
 const ACTION_NAMES = {
   listWidgetConfigs: "listWidgetConfigs",
   getWidgetConfig: "getWidgetConfig",
+  getWidgetStats: "getWidgetStats",
   createWidgetConfig: "createWidgetConfig",
   updateWidgetConfig: "updateWidgetConfig",
   duplicateWidgetConfig: "duplicateWidgetConfig",
@@ -117,6 +120,14 @@ export async function getWidgetConfigAction(
 ): Promise<WidgetConfigActionResult<WidgetConfig>> {
   return runAsWidgetManager(ACTION_NAMES.getWidgetConfig, () =>
     getRiWidgetConfigById(id),
+  );
+}
+
+export async function getWidgetStatsAction(
+  id: string,
+): Promise<WidgetConfigActionResult<WidgetStats>> {
+  return runAsWidgetManager(ACTION_NAMES.getWidgetStats, () =>
+    getRiWidgetStats(id),
   );
 }
 
