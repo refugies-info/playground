@@ -237,13 +237,13 @@ async function findPlaygroundCandidates(
   }));
 }
 
-type RcoIngestionMetadata = RcoActionDocument & {
+export type RcoIngestionMetadata = RcoActionDocument & {
   structure: RcoStructureDocument;
 };
 
 // The import only reads /recherche, so the fiche text (objectif, contenu…)
 // first exists here. Saved before the verdict so every fiche keeps its content.
-async function saveRcoActionDetail(
+export async function saveRcoActionDetail(
   ingestionRecordId: string,
   stored: RcoIngestionMetadata,
   detail: RcoActionDocument,

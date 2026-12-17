@@ -1,10 +1,6 @@
 import { logger } from "@playground/shared-types";
-import { getSupabaseAdmin } from "@playground/supabase";
-import { findRunningIngestion } from "@playground/supabase/ingestion-runs";
-import { diIngestionWorkflow } from "@playground/workflows";
-import { start } from "@workflow/core/runtime";
 import { NextResponse } from "next/server";
-import { getIngestionSource } from "@/lib/ingestion-source";
+import { startActiveSourceIngestion } from "@/lib/ingestion-source";
 import { buildWorkflowDashboardUrl } from "@/lib/workflow-utils";
 
 export const runtime = "nodejs";
@@ -32,28 +28,22 @@ export async function GET(request: Request) {
   }
 
   try {
-    if (getIngestionSource() !== "di") {
-      return NextResponse.json({
-        message: "DI ingestion disabled: active source is RCO",
-      });
-    }
-    if (await findRunningIngestion(getSupabaseAdmin())) {
+    const result = await startActiveSourceIngestion();
+    if (!result.started) {
       return NextResponse.json(
         { message: "An ingestion is already running" },
         { status: 409 },
       );
     }
-    const result = await start(diIngestionWorkflow, []);
-    const dashboardUrl = buildWorkflowDashboardUrl(result.runId);
     return NextResponse.json({
-      message: "DI ingestion workflow started",
+      message: "Ingestion workflow started",
       workflowId: result.runId,
-      dashboardUrl,
+      dashboardUrl: buildWorkflowDashboardUrl(result.runId),
     });
   } catch (error) {
-    logger.error(error, "DI ingestion cron failed");
+    logger.error(error, "Ingestion cron failed");
     return NextResponse.json(
-      { error: "Failed to start DI ingestion workflow" },
+      { error: "Failed to start ingestion workflow" },
       { status: 500 },
     );
   }

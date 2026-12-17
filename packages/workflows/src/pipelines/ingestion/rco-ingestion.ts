@@ -7,6 +7,7 @@ import {
   createSourceRunStep,
   ingestSourceStep,
 } from "../../steps/ingestion/ingest-source";
+import { fetchRcoDetailForApprovedUpdatesStep } from "../../steps/sources/rco/approved-updates-detail";
 
 export async function rcoIngestionWorkflow() {
   "use workflow";
@@ -14,10 +15,16 @@ export async function rcoIngestionWorkflow() {
   const runId = await createSourceRunStep("rco");
   try {
     const totals = await ingestSourceStep("rco", runId);
+    const details = await fetchRcoDetailForApprovedUpdatesStep(runId);
     await completeSourceRunStep("rco", runId, "completed", totals);
     // biome-ignore lint/suspicious/noConsole: pino cannot be used in "use workflow" scope
     console.log(
-      JSON.stringify({ msg: "🏁 RCO ingestion completed", runId, ...totals }),
+      JSON.stringify({
+        msg: "🏁 RCO ingestion completed",
+        runId,
+        ...totals,
+        details,
+      }),
     );
     return { runId, status: "completed" as const, ...totals };
   } catch (error) {
