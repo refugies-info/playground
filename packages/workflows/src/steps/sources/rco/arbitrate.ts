@@ -243,7 +243,7 @@ type RcoIngestionMetadata = RcoActionDocument & {
 
 // The import only reads /recherche, so the fiche text (objectif, contenu…)
 // first exists here. Saved before the verdict so every fiche keeps its content.
-async function saveRcoActionDetail(
+export async function saveRcoActionDetail(
   ingestionRecordId: string,
   stored: RcoIngestionMetadata,
   detail: RcoActionDocument,
