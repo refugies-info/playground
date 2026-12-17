@@ -3,18 +3,13 @@ import {
   getRcoClientFromEnv,
 } from "@playground/rco-offre-info";
 import { logger } from "@playground/shared-types";
-import { getSupabaseClient } from "../common/supabase";
-import { saveRcoActionDetail } from "../sources/rco/arbitrate";
+import { getSupabaseClient } from "../../common/supabase";
+import { type RcoIngestionMetadata, saveRcoActionDetail } from "./arbitrate";
 
-type StoredRcoMetadata = Parameters<typeof saveRcoActionDetail>[1];
-
-// A new version inherits the arbitration only when the fiche has no editorial
-// work (handle_new_ingestion_record), so a compliant record of this run is an
-// approved, untouched fiche. /recherche omits its text: read it from /offre
-// like arbitration does.
-export async function refreshApprovedRcoDetailsStep(
-  runId: string,
-): Promise<{ refreshed: number; failed: number }> {
+// Compliant records of a run are updates that inherited an approval
+// (handle_new_ingestion_record): they skip arbitration, so their text is
+// fetched from /offre here.
+export async function fetchRcoDetailForApprovedUpdatesStep(runId: string) {
   "use step";
   const supabase = getSupabaseClient();
   const { data: records, error } = await supabase
@@ -29,7 +24,7 @@ export async function refreshApprovedRcoDetailsStep(
   let refreshed = 0;
   let failed = 0;
   for (const record of records) {
-    const stored = record.metadata as StoredRcoMetadata;
+    const stored = record.metadata as RcoIngestionMetadata;
     try {
       await saveRcoActionDetail(
         record.id,
@@ -38,7 +33,7 @@ export async function refreshApprovedRcoDetailsStep(
       );
       refreshed++;
     } catch (detailError) {
-      // The fiche keeps its /recherche content; the next update retries.
+      // Not fatal: the fiche keeps its /recherche content.
       failed++;
       logger.error(
         { runId, ingestionRecordId: record.id, error: detailError },

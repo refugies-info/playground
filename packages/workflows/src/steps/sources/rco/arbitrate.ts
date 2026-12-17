@@ -237,7 +237,7 @@ async function findPlaygroundCandidates(
   }));
 }
 
-type RcoIngestionMetadata = RcoActionDocument & {
+export type RcoIngestionMetadata = RcoActionDocument & {
   structure: RcoStructureDocument;
 };
 

@@ -1,8 +1,5 @@
--- RI-1733: the nightly import moves a fiche without editorial work to its new
--- ingestion version. That version inherits the previous arbitration (verdict,
--- report, metadata) instead of showing the fiche as never arbitrated: the team
--- does not re-arbitrate source updates. Fiches with editorial work are
--- unchanged: the new version stays pending in latest_ingestion_record_id.
+-- RI-1733: source updates are not re-arbitrated. A new version of a fiche
+-- without editorial work inherits the previous verdict and reports.
 
 CREATE OR REPLACE FUNCTION public.handle_new_ingestion_record()
 RETURNS trigger
