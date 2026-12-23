@@ -1,5 +1,7 @@
-import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 import { ActivityLogsView } from "@/components/document-editor/activity-logs";
+import { getSavedFiltersUrl, SAVED_FILTERS } from "@/lib/search-params";
 import { getActivityLogs } from "@/services/activity-logs";
 import { getProfilesByRoles } from "@/services/profiles";
 import { getTranslationById } from "@/services/translations";
@@ -20,6 +22,13 @@ export default async function TranslationActivityLogsPage({
   // of the source document (shared with the FR fiche).
   const { id } = await params;
   const sp = await searchParams;
+  const savedFiltersUrl = getSavedFiltersUrl(
+    `/translations/${id}/activity-logs`,
+    sp,
+    await cookies(),
+    SAVED_FILTERS.documentJournal,
+  );
+  if (savedFiltersUrl) redirect(savedFiltersUrl);
 
   const translation = await getTranslationById(id);
 
