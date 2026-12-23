@@ -110,3 +110,22 @@ export interface RiDispositifSummary {
   titreMarque?: string;
   sponsorName?: string;
 }
+
+export const WIDGET_ACTIVITY_ACTIONS = [
+  "creation",
+  "disabled",
+  "reactivated",
+  "traffic_detected",
+  "inactive",
+  "note",
+] as const;
+export type WidgetActivityAction = (typeof WIDGET_ACTIVITY_ACTIONS)[number];
+
+export interface WidgetActivityLog {
+  _id: string;
+  action: WidgetActivityAction;
+  /** Absent on automatic logs, and on logs older than the journal */
+  authorEmail?: string;
+  payload: { title?: string; note?: string; previousTrafficAt?: string };
+  createdAt: string;
+}
