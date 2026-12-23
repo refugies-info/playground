@@ -20,6 +20,9 @@ export interface DateCellProps {
   showTime?: boolean;
 }
 
+// Dates are stored in UTC: an explicit zone renders the same time on the server and in the browser
+const timeZone = "Europe/Paris";
+
 export const DateCell = ({ value, showTime = false }: DateCellProps) => {
   if (!value) return <EmptyDash />;
   const date = new Date(value);
@@ -27,10 +30,11 @@ export const DateCell = ({ value, showTime = false }: DateCellProps) => {
 
   return (
     <div>
-      <div>{date.toLocaleDateString("fr-FR")}</div>
+      <div>{date.toLocaleDateString("fr-FR", { timeZone })}</div>
       {showTime && (
         <div className="text-xs text-gray-400">
           {date.toLocaleTimeString("fr-FR", {
+            timeZone,
             hour: "2-digit",
             minute: "2-digit",
           })}

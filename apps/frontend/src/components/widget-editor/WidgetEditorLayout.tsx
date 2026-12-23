@@ -13,6 +13,7 @@ import {
 } from "./WidgetEditorNavigation";
 import { WidgetEmbedPopover } from "./WidgetEmbedPopover";
 import { WidgetPreviewPanel } from "./WidgetPreviewPanel";
+import { WidgetStatusTag } from "./WidgetStatusTag";
 
 interface WidgetEditorLayoutProps {
   widgetId: string;
@@ -62,13 +63,20 @@ export function WidgetEditorLayout({
             {saveStatus && onSave && (
               <SaveIndicator status={saveStatus} onSave={onSave} />
             )}
+            {displayedStatus !== "none" && (
+              <WidgetStatusTag status={displayedStatus} />
+            )}
           </>
         }
         right={embedUrl && <WidgetEmbedPopover embedUrl={embedUrl} />}
         center={
           <span className="inline-flex items-center gap-2">
             {title}
-            <Badge variant="info" size="sm">
+            <Badge
+              variant="info"
+              size="sm"
+              className="rounded-xs bg-(--background-contrast-info) px-1.5 py-0 leading-5 tracking-normal text-(--text-default-info)"
+            >
               {typeLabel}
             </Badge>
           </span>
@@ -86,10 +94,10 @@ export function WidgetEditorLayout({
         <div
           className={cn(
             "min-w-0 flex-1 p-10 transition-[padding] duration-300",
-            activeTab === "stats"
-              ? "bg-white"
-              : "bg-(--background-contrast-info)",
-            !isPreviewShown && "pr-65",
+            activeTab === "widget"
+              ? "bg-(--background-contrast-info)"
+              : "bg-white",
+            !isPreviewShown && (activeTab === "widget" ? "pr-65" : "pr-50"),
           )}
         >
           <div className="mx-auto flex w-full max-w-[720px] flex-col gap-6">

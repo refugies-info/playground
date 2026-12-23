@@ -4,6 +4,7 @@ import {
   canManageWidgets,
   logger,
   type RiDispositifSummary,
+  type WidgetActivityLog,
   type WidgetConfig,
   type WidgetConfigFields,
   type WidgetConfigFilters,
@@ -18,9 +19,11 @@ import {
   createRiWidgetConfig,
   deleteRiWidgetConfig,
   getRiDispositifsByIds,
+  getRiWidgetActivityLogs,
   getRiWidgetConfigById,
   getRiWidgetStats,
   listRiWidgetConfigs,
+  publishRiWidgetNote,
   searchRiDispositifs,
   updateRiWidgetConfig,
   type WidgetStats,
@@ -30,6 +33,8 @@ const ACTION_NAMES = {
   listWidgetConfigs: "listWidgetConfigs",
   getWidgetConfig: "getWidgetConfig",
   getWidgetStats: "getWidgetStats",
+  getWidgetActivityLogs: "getWidgetActivityLogs",
+  publishWidgetNote: "publishWidgetNote",
   createWidgetConfig: "createWidgetConfig",
   updateWidgetConfig: "updateWidgetConfig",
   duplicateWidgetConfig: "duplicateWidgetConfig",
@@ -128,6 +133,20 @@ export async function getWidgetStatsAction(
 ): Promise<WidgetConfigActionResult<WidgetStats>> {
   return runAsWidgetManager(ACTION_NAMES.getWidgetStats, () =>
     getRiWidgetStats(id),
+  );
+}
+
+export async function getWidgetActivityLogsAction(
+  id: string,
+): Promise<WidgetConfigActionResult<WidgetActivityLog[]>> {
+  return runAsWidgetManager(ACTION_NAMES.getWidgetActivityLogs, () =>
+    getRiWidgetActivityLogs(id),
+  );
+}
+
+export async function publishWidgetNoteAction(id: string, note: string) {
+  return runAsWidgetManager(ACTION_NAMES.publishWidgetNote, (email) =>
+    publishRiWidgetNote(email, id, note),
   );
 }
 

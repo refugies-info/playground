@@ -39,6 +39,14 @@ Duplicating a widget copies its content with a `(1)` suffix and creates it as `a
 
 - The preview panel (open by default, desktop / mobile switch) shows the **saved** widget in an iframe on `<WIDGET_BASE_URL>/w/<publicId>?preview=1&v=<n>`. The autosave is what keeps it up to date: `v` changes after each successful save and reloads the iframe. Without `WIDGET_BASE_URL` the panel is hidden. `preview=1` is for the widget service to ignore the visit in its traffic and to allow the Bomo to frame the page.
 
+## Activity journal
+
+`/widgets/<id>/journal` shows the logs stored by RI (`GET widget-config/{id}/activity-logs`, `widget_activity_logs` collection) and publishes notes (`POST widget-config/{id}/notes`). The Playground writes no log itself: RI logs the creations and status changes, the widget service logs the returns of the traffic, and RI deduces the inactive periods when the journal is read.
+
+- The author is an email: the name and avatar come from the Playground profile with the same email.
+- The timeline and the note composer are shared with the journal of the fiches (`components/activity-journal/`).
+- The filters are saved in a cookie shared by every widget (`SAVED_FILTERS` in `lib/search-params.ts`, also used by `/workflow` and the journal of the fiches).
+
 ## Things to know
 
 - Every server action checks the Supabase session before using the RI secret, reads included.

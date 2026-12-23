@@ -12,14 +12,15 @@ import {
 } from "@playground/shared-types";
 import { BoutonFiltre, Button, FiltreDate, SearchInput } from "@playground/ui";
 import { DataTable } from "@playground/ui/composites";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { triggerIngestionAction } from "@/app/actions/ingestion";
 import { AppPaginationControls } from "@/components/common/AppPagination";
+import { useSavedFilters } from "@/hooks/useSavedFilters";
 import { useUrlFilters } from "@/hooks/useUrlFilters";
 import type { IngestionRunSummary } from "@/lib/ingestion-run";
 import type { IngestionSource } from "@/lib/ingestion-source";
-import { WORKFLOW_FILTERS_COOKIE } from "@/lib/search-params";
+import { SAVED_FILTERS } from "@/lib/search-params";
 import { createClient } from "@/lib/supabase/client";
 import { getDocumentPreviewAction } from "@/services/document-actions";
 import { inProgressColumns } from "./columns";
@@ -101,13 +102,7 @@ export function WorkflowClient(props: WorkflowClientProps) {
       initialFilters,
     });
 
-  const searchParams = useSearchParams();
-  useEffect(() => {
-    const query = new URLSearchParams(searchParams);
-    query.delete("page");
-    // biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API is async and missing from older Safari
-    document.cookie = `${WORKFLOW_FILTERS_COOKIE}=${encodeURIComponent(query.toString())}; path=/workflow; max-age=31536000; samesite=lax`;
-  }, [searchParams]);
+  useSavedFilters(SAVED_FILTERS.workflow);
 
   // Track documents locally to detect changes for animation
   const [documents, setDocuments] = useState(inProgressDocuments);
