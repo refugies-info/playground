@@ -14,8 +14,8 @@ Fichier : `apps/frontend/.env`
 # URL de l'endpoint de prévisualisation de la Main App
 NEXT_PUBLIC_PREVIEW_URL=http://localhost:3000/dispositif/preview
 
-# Secret partagé avec la Main App pour authentifier la requête
-RI_WEBHOOK_SECRET=votre_secret_partagé
+# Secret de prévisualisation, égal au PREVIEW_SECRET de la Main App
+RI_PREVIEW_SECRET=votre_secret_partagé
 ```
 
 ## Implémentation technique
@@ -30,7 +30,7 @@ L'architecture repose sur une soumission de formulaire POST directe ("Form Post"
 
 1.  **Clic Utilisateur** : L'utilisateur clique sur "Prévisualiser".
 2.  **Récupération du Secret** : Le client appelle la Server Action `getPreviewSecret()`.
-    *   Le serveur lit `RI_WEBHOOK_SECRET` (non accessible au client directement).
+    *   Le serveur lit `RI_PREVIEW_SECRET` (non accessible au client directement).
     *   Le serveur renvoie le secret au client.
 3.  **Construction du Formulaire** : Le client crée dynamiquement un formulaire `<form>` invisible :
     *   `target="_blank"` : Ouvre un nouvel onglet.
@@ -43,7 +43,7 @@ L'architecture repose sur une soumission de formulaire POST directe ("Form Post"
 
 ### Pourquoi cette architecture ?
 *   **Contournement CORS** : En utilisant un formulaire POST standard, la navigation est considérée comme "top-level", évitant les restrictions de sécurité Cross-Origin (CORS) qui bloqueraient une requête AJAX ou une iframe.
-*   **Sécurité** : Le `RI_WEBHOOK_SECRET` n'est jamais inclus dans le bundle JavaScript du client. Il est récupéré à la demande uniquement pour la soumission.
+*   **Sécurité** : Le `RI_PREVIEW_SECRET` n'est jamais inclus dans le bundle JavaScript du client. Il est récupéré à la demande uniquement pour la soumission.
 
 ## Format des données (Payload)
 
