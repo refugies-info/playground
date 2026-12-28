@@ -19,7 +19,7 @@ interface PreviewDocument {
 /**
  * Handles the preview submission process:
  * 1. Prepares the payload from the document
- * 2. Fetches the secure webhook secret via Server Action
+ * 2. Fetches the preview secret via Server Action
  * 3. Creates and submits a hidden form to the Main App
  */
 export const submitPreview = async (document: PreviewDocument) => {
@@ -62,7 +62,7 @@ export const submitPreview = async (document: PreviewDocument) => {
   input.value = JSON.stringify(payload);
   form.appendChild(input);
 
-  // Field: Webhook Secret
+  // Field: Preview Secret
   const secretInput = window.document.createElement("input");
   secretInput.type = "hidden";
   secretInput.name = "webhook-secret";
@@ -93,7 +93,7 @@ export interface TranslationPreviewDocument {
 /**
  * Handles the translation preview submission process:
  * 1. Prepares the payload with both FR fallback and target translation
- * 2. Fetches the secure webhook secret via Server Action
+ * 2. Fetches the preview secret via Server Action
  * 3. Creates and submits a hidden form to the Main App with locale in URL path
  *
  * Contract: POST /{locale}/dispositif/preview (e.g., /ar/dispositif/preview)
@@ -150,7 +150,7 @@ export const submitTranslationPreview = async (
   input.value = JSON.stringify(payload);
   form.appendChild(input);
 
-  // Field: Webhook Secret
+  // Field: Preview Secret
   const secretInput = window.document.createElement("input");
   secretInput.type = "hidden";
   secretInput.name = "webhook-secret";

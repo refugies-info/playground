@@ -199,26 +199,27 @@ export async function toggleWorkflowStatus(
 }
 
 /**
- * Retrieves the webhook secret for preview authentication.
+ * Retrieves the preview secret for preview authentication.
  *
  * This server action allows the client to obtain the secret securely
  * without embedding it in the client-side bundle.
  *
- * @returns The webhook secret string.
+ * @returns The preview secret string.
  */
 export async function getPreviewSecret(): Promise<{
   success: boolean;
   secret?: string;
   error?: string;
 }> {
-  const webhookSecret = process.env.RI_WEBHOOK_SECRET;
+  await getCurrentUser();
+  const previewSecret = process.env.RI_PREVIEW_SECRET;
 
-  if (!webhookSecret) {
-    logger.error("Missing RI_WEBHOOK_SECRET for preview");
+  if (!previewSecret) {
+    logger.error("Missing RI_PREVIEW_SECRET for preview");
     return { success: false, error: "Configuration serveur manquante" };
   }
 
-  return { success: true, secret: webhookSecret };
+  return { success: true, secret: previewSecret };
 }
 
 /**
