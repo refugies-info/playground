@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
  *
  * Redirects to the appropriate dashboard based on user role:
  * - translators → /translations
+ * - business → /widgets
  * - everyone else → /documents
  *
  * Role is read from profiles (source of truth for RBAC).
@@ -15,6 +16,10 @@ export default async function MainPage() {
 
   if (role === "translator") {
     redirect("/translations");
+  }
+
+  if (role === "business") {
+    redirect("/widgets");
   }
 
   redirect("/documents");

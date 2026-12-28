@@ -59,6 +59,7 @@ export function AppSidebar({
 
   const userIsAdmin = isAdmin(userRole);
   const isTranslator = userRole === "translator";
+  const isBusiness = userRole === "business";
 
   const userAvatar = (
     <Popover>
@@ -137,7 +138,7 @@ export function AppSidebar({
         />
       )}
 
-      {!isTranslator && (
+      {!isTranslator && !isBusiness && (
         <BoutonMenu
           icon={RiFileTextLine}
           label="Fiches"
@@ -148,14 +149,16 @@ export function AppSidebar({
         />
       )}
 
-      <BoutonMenu
-        icon={RiTranslate2}
-        label="Espace de traduction"
-        active={pathname === "/translations"}
-        iconOnly={isCollapsed}
-        href="/translations"
-        linkComponent={Link}
-      />
+      {!isBusiness && (
+        <BoutonMenu
+          icon={RiTranslate2}
+          label="Espace de traduction"
+          active={pathname === "/translations"}
+          iconOnly={isCollapsed}
+          href="/translations"
+          linkComponent={Link}
+        />
+      )}
 
       {userIsAdmin && (
         <BoutonMenu

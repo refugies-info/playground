@@ -20,9 +20,10 @@ const MIN_PAGE_SIZE = 1;
 const MAX_PAGE_SIZE = 100;
 
 export default async function DocumentsPage(props: PageProps) {
-  // Translators must not access /documents — redirect to /translations
+  // Translators and business users must not access /documents — redirect to their home
   const currentUser = await getCurrentUser();
   if (currentUser.role === "translator") redirect("/translations");
+  if (currentUser.role === "business") redirect("/widgets");
   const searchParams = await props.searchParams;
 
   const currentPage =
