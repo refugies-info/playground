@@ -51,6 +51,22 @@ describe("searchActionSessions", () => {
     expect(session?.code_public_vise).toEqual([]);
     expect(session).not.toHaveProperty("contenu_formation");
   });
+
+  it("requests and keeps the entry mode, false included", async () => {
+    const client = fakeClient([
+      {
+        ...page([], 1),
+        results: [
+          { id: "A-0", numero_action: "A", modalites_entrees_sorties: false },
+        ],
+      },
+    ]);
+    const [action] = await searchActionSessions(client);
+    expect(client.get.mock.calls[0]?.[1].fields.split(",")).toContain(
+      "modalites_entrees_sorties",
+    );
+    expect(action?.sessions[0]?.modalites_entrees_sorties).toBe(false);
+  });
 });
 
 describe("fetchActionSessions", () => {
