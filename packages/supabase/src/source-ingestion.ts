@@ -159,14 +159,19 @@ export async function writeServiceVersions(
     .insert(records);
   if (recordError) {
     // Otherwise the next run sees an unchanged hash and never creates the records.
-    await supabase
+    const { error: rollbackError } = await supabase
       .from("services")
       .delete()
       .in(
         "id",
         services.map((service) => service.id),
       );
-    throw new Error(`ingestion_records insert failed: ${recordError.message}`);
+    const rollbackFailure = rollbackError
+      ? `; services rollback failed: ${rollbackError.message}`
+      : "";
+    throw new Error(
+      `ingestion_records insert failed: ${recordError.message}${rollbackFailure}`,
+    );
   }
   return records.length;
 }
