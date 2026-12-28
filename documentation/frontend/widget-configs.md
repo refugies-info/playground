@@ -41,7 +41,7 @@ Duplicating a widget copies its content with a `(1)` suffix and creates it as `a
 
 ## Activity journal
 
-`/widgets/<id>/journal` shows the logs stored by RI (`GET widget-config/{id}/activity-logs`, `widget_activity_logs` collection) and publishes notes (`POST widget-config/{id}/notes`). The Playground writes no log itself: RI logs the creations and status changes, the widget service logs the returns of the traffic, and RI deduces the inactive periods when the journal is read.
+`/widgets/<id>/journal` shows the logs stored by RI and publishes notes. The Playground writes no log itself.
 
 - The author is an email: the name and avatar come from the Playground profile with the same email.
 - The timeline and the note composer are shared with the journal of the fiches (`components/activity-journal/`).
