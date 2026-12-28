@@ -1,5 +1,6 @@
 import { parseSearchField } from "@playground/shared-types";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { getQueryParam } from "@/lib/search-params";
 import { getProfilesByRoles } from "@/services/profiles";
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
 };
 
 export default async function TranslationsPage(props: PageProps) {
+  const currentUser = await getCurrentUser();
+  if (currentUser.role === "business") redirect("/widgets");
   const searchParams = await props.searchParams;
   const workStatus = searchParams.workStatus;
   const onlineStatus = searchParams.onlineStatus;
@@ -40,7 +43,6 @@ export default async function TranslationsPage(props: PageProps) {
       ? Number.parseInt(searchParams.pageSize, 10) || 50
       : 50;
 
-  const currentUser = await getCurrentUser();
   const userLanguage = currentUser.language ?? undefined;
   const role = currentUser.role ?? undefined;
 
