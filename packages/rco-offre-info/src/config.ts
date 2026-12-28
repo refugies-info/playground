@@ -65,6 +65,7 @@ export const RCO_SEARCH_FIELDS = [
   "date_fin",
   "etat_recrutement",
   "modalites_enseignement",
+  "modalites_entrees_sorties",
   "nombre_heures_total",
   "info_public_vise",
   "code_public_vise",
