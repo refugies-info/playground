@@ -50,6 +50,10 @@ export async function riWebhookRequest<T>(
   const { baseUrl, secret } = getConfig();
 
   const url = new URL(`${baseUrl}${path}`);
+  // An id coming from the client ("../", "?") must not redirect the secret to another route
+  if (!url.pathname.endsWith(path)) {
+    throw new Error("Invalid RI webhook path");
+  }
   for (const [key, value] of Object.entries(query ?? {})) {
     if (value !== undefined) url.searchParams.set(key, value);
   }

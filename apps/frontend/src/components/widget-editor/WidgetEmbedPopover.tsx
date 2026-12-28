@@ -1,7 +1,7 @@
 "use client";
 
 import { CopyField } from "@playground/ui/forms";
-import { RiCodeSSlashLine } from "@playground/ui/icons";
+import { RiArrowDownSLine } from "@playground/ui/icons";
 import {
   Popover,
   PopoverContent,
@@ -18,7 +18,7 @@ export function WidgetEmbedPopover({ embedUrl }: WidgetEmbedPopoverProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="secondaire" size="sm" leftIcon={RiCodeSSlashLine}>
+        <Button variant="primaire" size="sm" rightIcon={RiArrowDownSLine}>
           Copier le code d’intégration
         </Button>
       </PopoverTrigger>

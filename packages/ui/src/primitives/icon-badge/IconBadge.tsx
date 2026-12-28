@@ -18,12 +18,17 @@ export const BADGE_GREY: BadgeColors = {
   bg: "bg-(--background-contrast-grey)",
   fg: "text-(--text-default-grey)",
 };
+// Figma uses the dark mode green and orange on purpose, brighter on a light background (see Tag)
 export const BADGE_SUCCESS: BadgeColors = {
-  bg: "bg-(--background-flat-success)",
+  bg: "bg-[#27A658]",
   fg: "text-(--text-inverted-grey)",
 };
 export const BADGE_ERROR: BadgeColors = {
   bg: "bg-(--background-flat-error)",
+  fg: "text-(--text-inverted-grey)",
+};
+export const BADGE_WARNING: BadgeColors = {
+  bg: "bg-[#FC5D00]",
   fg: "text-(--text-inverted-grey)",
 };
 export const BADGE_INFO: BadgeColors = {

@@ -14,7 +14,7 @@ import { cva } from "class-variance-authority";
  * Layout (Figma) : padding 6px 10px 6px 12px | gap 4px | border-radius 28px (pill)
  */
 export const triggerVariants = cva(
-  "inline-flex items-center gap-1 rounded-full pt-[6px] pr-[10px] pb-[6px] pl-3 text-sm font-medium leading-6 cursor-pointer transition-colors border",
+  "inline-flex items-center gap-1 rounded-full pt-[5px] pr-[10px] pb-[5px] pl-3 text-sm font-medium leading-6 cursor-pointer transition-colors border",
   {
     variants: {
       active: {

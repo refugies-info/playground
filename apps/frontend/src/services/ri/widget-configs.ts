@@ -1,6 +1,7 @@
 import type {
   CreatedWidgetConfigResponse,
   RiDispositifSummary,
+  WidgetActivityLog,
   WidgetConfig,
   WidgetConfigFields,
   WidgetConfigFilters,
@@ -43,6 +44,17 @@ export type WidgetStats = Partial<Record<string, number>>;
 
 export const getRiWidgetStats = (id: string) =>
   riWebhookRequest<WidgetStats>(`${WIDGET_CONFIG_PATH}/${id}/stats`);
+
+export const getRiWidgetActivityLogs = (id: string) =>
+  riWebhookRequest<WidgetActivityLog[]>(
+    `${WIDGET_CONFIG_PATH}/${id}/activity-logs`,
+  );
+
+export const publishRiWidgetNote = (email: string, id: string, note: string) =>
+  riWebhookRequest<{ id: string }>(`${WIDGET_CONFIG_PATH}/${id}/notes`, {
+    method: "POST",
+    body: { email, note },
+  });
 
 export const createRiWidgetConfig = (
   email: string,

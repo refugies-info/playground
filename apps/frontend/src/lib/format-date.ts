@@ -1,3 +1,6 @@
+// The server runs in UTC: without an explicit zone, it would not render the same time as the browser
+const timeZone = "Europe/Paris";
+
 /**
  * Formate une date en français — "07/07/2026" par défaut.
  *
@@ -12,7 +15,7 @@ export function formatDateFr(
   if (value == null || value === "") return null;
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString("fr-FR", options);
+  return date.toLocaleDateString("fr-FR", { timeZone, ...options });
 }
 
 export function formatTimeFr(
@@ -22,6 +25,10 @@ export function formatTimeFr(
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return null;
   return date
-    .toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+    .toLocaleTimeString("fr-FR", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+    })
     .replace(":", "h");
 }

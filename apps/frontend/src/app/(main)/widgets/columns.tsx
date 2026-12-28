@@ -5,11 +5,11 @@ import {
   DateCell,
   TextCell,
 } from "@playground/ui/composites";
-import { RiAlertLine, RiFileCopyLine } from "@playground/ui/icons";
-import { Button, Tag } from "@playground/ui/primitives";
+import { RiFileCopyLine } from "@playground/ui/icons";
+import { Button } from "@playground/ui/primitives";
 import type { ColumnDef } from "@tanstack/react-table";
+import { WidgetStatusTag } from "@/components/widget-editor/WidgetStatusTag";
 import {
-  WIDGET_STATUS_TAGS,
   WIDGET_TYPE_LABELS,
   type WidgetRow,
   type WidgetSortField,
@@ -36,18 +36,9 @@ export function getColumns({
       accessorFn: (row) => row.displayedStatus,
       header: header("Statut"),
       size: 136,
-      cell: ({ row }) => {
-        const { tag, label } = WIDGET_STATUS_TAGS[row.original.displayedStatus];
-        if (!label) return <Tag status={tag} />;
-        return (
-          <Tag status={tag}>
-            {label}
-            {row.original.displayedStatus === "inactive" && (
-              <RiAlertLine size={14} aria-hidden />
-            )}
-          </Tag>
-        );
-      },
+      cell: ({ row }) => (
+        <WidgetStatusTag status={row.original.displayedStatus} />
+      ),
     },
     {
       id: id("since"),

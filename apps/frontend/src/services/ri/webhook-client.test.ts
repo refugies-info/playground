@@ -85,4 +85,14 @@ describe("riWebhookRequest", () => {
     await expect(riWebhookRequest("/x")).rejects.toThrow(/RI_WEBHOOK_SECRET/);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it.each(["../dispositif/all?x=", "%2e%2e/dispositif/all?x=", "x?y=", "x#"])(
+    "does not send the secret to another route with the id %s",
+    async (id) => {
+      await expect(
+        riWebhookRequest(`/api/webhook/widget-config/${id}/activity-logs`),
+      ).rejects.toThrow("Invalid RI webhook path");
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
 });

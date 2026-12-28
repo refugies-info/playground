@@ -3,9 +3,11 @@ import {
   BADGE_GREY,
   BADGE_INFO,
   BADGE_SUCCESS,
+  BADGE_WARNING,
   IconBadge,
 } from "@playground/ui";
 import {
+  RiAlertLine,
   RiAuctionLine,
   RiGlobalLine,
   RiPencilLine,
@@ -18,7 +20,7 @@ import type { Meta, StoryObj } from "@storybook/react";
  * Pastille ronde contenant une icône, colorée selon les tokens DSFR.
  *
  * Couleurs disponibles : `BADGE_GREY` (défaut), `BADGE_INFO`, `BADGE_SUCCESS`,
- * `BADGE_ERROR`. Utilisée notamment par le journal d'activités.
+ * `BADGE_WARNING`, `BADGE_ERROR`. Utilisée notamment par le journal d'activités.
  */
 const meta: Meta<typeof IconBadge> = {
   title: "Primitives/IconBadge",
@@ -46,6 +48,10 @@ export const Info: Story = {
 
 export const Success: Story = {
   args: { icon: RiGlobalLine, colors: BADGE_SUCCESS, title: "Publication" },
+};
+
+export const Warning: Story = {
+  args: { icon: RiAlertLine, colors: BADGE_WARNING, title: "Inactif" },
 };
 
 export const Err: Story = {

@@ -1,5 +1,11 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { ActivityLogsView } from "@/components/document-editor/activity-logs";
-import { getQueryParam } from "@/lib/search-params";
+import {
+  getQueryParam,
+  getSavedFiltersUrl,
+  SAVED_FILTERS,
+} from "@/lib/search-params";
 import { getActivityLogs } from "@/services/activity-logs";
 import { getProfilesByRoles } from "@/services/profiles";
 
@@ -15,6 +21,13 @@ export default async function ActivityLogsPage({
   // Route `id` is the workflow id (document spine) — see getDocumentById.
   const { id } = await params;
   const sp = await searchParams;
+  const savedFiltersUrl = getSavedFiltersUrl(
+    `/documents/${id}/activity-logs`,
+    sp,
+    await cookies(),
+    SAVED_FILTERS.documentJournal,
+  );
+  if (savedFiltersUrl) redirect(savedFiltersUrl);
 
   const [logs, profiles] = await Promise.all([
     getActivityLogs(id),

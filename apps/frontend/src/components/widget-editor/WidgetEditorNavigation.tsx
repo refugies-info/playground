@@ -1,11 +1,21 @@
-import { RiBarChart2Line, RiHammerLine } from "@playground/ui/icons";
+import {
+  RiBarChart2Line,
+  RiFileTextLine,
+  RiNewspaperLine,
+} from "@playground/ui/icons";
 import { BoutonMenu } from "@playground/ui/primitives";
 import Link from "next/link";
 import type { WidgetDisplayedStatus } from "@/lib/widget-list";
 import { WidgetLifecycleActions } from "./WidgetLifecycleActions";
 
 const TABS = [
-  { tab: "widget", path: "", label: "Widget", icon: RiHammerLine },
+  { tab: "widget", path: "", label: "Widget", icon: RiFileTextLine },
+  {
+    tab: "journal",
+    path: "/journal",
+    label: "Journal d’activités",
+    icon: RiNewspaperLine,
+  },
   {
     tab: "stats",
     path: "/statistiques",
@@ -36,7 +46,7 @@ export function WidgetEditorNavigation({
           <Link
             key={tab}
             href={`/widgets/${widgetId}${path}`}
-            className="w-full"
+            className="flex w-full"
           >
             <BoutonMenu
               icon={icon}
@@ -47,7 +57,7 @@ export function WidgetEditorNavigation({
           </Link>
         ))}
       </nav>
-      <div className="mt-2">
+      <div className="mt-6">
         <WidgetLifecycleActions
           widgetId={widgetId}
           displayedStatus={displayedStatus}
