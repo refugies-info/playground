@@ -7,7 +7,7 @@ export type ComplianceStatus =
   | "non_compliant"
   | "error"
   | "pending";
-export type WorkStatus = "to_process" | "draft" | "to_review";
+export type WorkStatus = "to_process" | "to_decide" | "draft" | "to_review";
 export type OnlineStatus = "published" | "unpublished" | "archived";
 
 /**

@@ -32,6 +32,7 @@ const meta = {
       control: "inline-radio",
       options: [
         "a-traiter",
+        "a-statuer",
         "en-cours",
         "archive",
 
@@ -55,6 +56,7 @@ export const TousLesStatuts: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Tag status="a-traiter" />
+      <Tag status="a-statuer" />
       <Tag status="en-cours" />
       <Tag status="archive" />
       <Tag status="a-relire" />
@@ -75,6 +77,12 @@ export const ATraiter: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByText("À traiter")).toBeInTheDocument();
   },
+};
+
+/** Needs a decision from the editorial team before processing */
+export const AStatuer: Story = {
+  name: "À statuer",
+  args: { status: "a-statuer" },
 };
 
 /** Fiche ouverte par un éditeur */
@@ -179,6 +187,7 @@ export const Choice: Story = {
 
 const ALL_STATUSES: TagStatus[] = [
   "a-traiter",
+  "a-statuer",
   "en-cours",
   "archive",
   "a-relire",

@@ -57,11 +57,11 @@ Quand un nouvel `ingestion_record` DI est créé :
    - `ingestion_record_id = latest_ingestion_record_id = nouvelle version`
    - un nouveau workflow est créé.
 
-2. **Nouvelle version DI, sans `editorial_record`**
-   - la fiche n'a pas encore de travail éditorial ; elle suit automatiquement la dernière source.
+2. **Nouvelle version DI, sans travail éditorial**
+   - la fiche n'a ni contenu ni métadonnées modifiés, n'est ni publiée ni archivée, n'est ouverte par personne et n'a pas de réécriture IA en cours ou à valider (un `editorial_record` vide, créé par un changement d'état, ne compte pas) ; elle suit automatiquement la dernière source et hérite du dernier arbitrage connu.
    - `ingestion_record_id = latest_ingestion_record_id = nouvelle version`.
 
-3. **Nouvelle version DI, avec `editorial_record` existant**
+3. **Nouvelle version DI, avec travail éditorial**
    - la fiche a déjà une base éditoriale ; la nouvelle source n'est pas acceptée automatiquement.
    - `ingestion_record_id` reste inchangé.
    - `latest_ingestion_record_id` pointe vers la nouvelle version.
