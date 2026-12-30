@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 /**
- * Variantes visuelles partagées par BoutonFiltre et BoutonFiltreDate.
+ * Variantes visuelles partagées par BoutonFiltre, BoutonFiltreDate et BoutonFiltreMultiple.
  *
  * @figma https://www.figma.com/design/mVdElBMCLe9RLRJF9ayP5Z/Wireframes_RCO?node-id=1308-4566
  *

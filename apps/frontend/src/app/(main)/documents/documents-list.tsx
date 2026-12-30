@@ -10,6 +10,7 @@ import {
 } from "@playground/shared-types";
 import {
   BoutonFiltre,
+  BoutonFiltreMultiple,
   FiltreDate,
   SearchInput,
   TooltipProvider,
@@ -21,6 +22,7 @@ import { AppPaginationControls } from "@/components/common/AppPagination";
 import { useUrlFilters } from "@/hooks/useUrlFilters";
 import type { Profile } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/client";
+import { TRANSLATION_LANGUAGE_OPTIONS } from "@/lib/translation-languages";
 import { getColumns } from "./columns";
 
 // Duration must match the Tailwind animation duration used in getRowClassName (duration-1000)
@@ -48,6 +50,7 @@ interface DocumentsListProps {
     searchField: string;
     modalitesEntreesSorties?: string;
     origin?: string;
+    translatedIn: string;
   };
   initialAuthors: Profile[];
 }
@@ -279,6 +282,13 @@ export function DocumentsList({
           ]}
           value={filters.complianceStatus || ""}
           onChange={(value) => updateFilter("complianceStatus", value)}
+        />
+
+        <BoutonFiltreMultiple
+          label="Traduit en"
+          options={TRANSLATION_LANGUAGE_OPTIONS}
+          values={filters.translatedIn.split(",").filter(Boolean)}
+          onChange={(values) => updateFilter("translatedIn", values.join(","))}
         />
       </div>
       <TooltipProvider>
