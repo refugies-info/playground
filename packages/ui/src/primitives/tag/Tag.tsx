@@ -12,6 +12,7 @@ import { cn } from "../../utils";
  * Variants calqués sur le Figma (composant TAGS, node 1256:5829) :
  *
  *   a-traiter   → Bleu France clair  (background-action-low-blue-france)
+ *   a-statuer   → Rose tuile         (pink-tuile-950-100)
  *   en-cours    → Jaune tournesol    (yellow-tournesol-950-100)
  *   archive     → Gris désactivé     (background-disabled-grey)
  *   a-relire    → Violet glycine     (purple-glycine-925-125)
@@ -33,6 +34,12 @@ const tagVariants = cva(
         "a-traiter": [
           "bg-[var(--background-action-low-blue-france)]",
           "text-[var(--text-title-blue-france)]",
+          "rounded-full px-3 h-6 text-xs",
+        ].join(" "),
+
+        "a-statuer": [
+          "bg-[var(--pink-tuile-950-100)]",
+          "text-[var(--pink-tuile-sun-425-moon-750)]",
           "rounded-full px-3 h-6 text-xs",
         ].join(" "),
 
@@ -117,6 +124,7 @@ export type TagStatus = NonNullable<VariantProps<typeof tagVariants>["status"]>;
 
 export const TAG_LABELS: Record<TagStatus, string> = {
   "a-traiter": "À traiter",
+  "a-statuer": "À statuer",
   "en-cours": "En cours",
   archive: "Archivé",
   "a-relire": "À relire",

@@ -15,7 +15,7 @@ import {
   TooltipProvider,
 } from "@playground/ui";
 import { DataTable } from "@playground/ui/composites";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppPaginationControls } from "@/components/common/AppPagination";
 import { useUrlFilters } from "@/hooks/useUrlFilters";
@@ -63,9 +63,10 @@ export function DocumentsList({
   initialAuthors,
 }: DocumentsListProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const documentHref = (row: { id: string }) => {
-    const search = window.location.search.substring(1);
+    const search = searchParams.toString();
     const query = search ? `?from=${encodeURIComponent(search)}` : "";
     return `/documents/${row.id}${query}`;
   };
@@ -248,6 +249,7 @@ export function DocumentsList({
           options={[
             { label: "En cours", value: "draft" },
             { label: "À traiter", value: "to_process" },
+            { label: "À statuer", value: "to_decide" },
             { label: "À relire", value: "to_review" },
           ]}
           value={filters.workStatus || ""}
