@@ -7,18 +7,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AppPaginationControls } from "@/components/common/AppPagination";
 import { createClient } from "@/lib/supabase/client";
+import { TRANSLATION_LANGUAGE_OPTIONS } from "@/lib/translation-languages";
 import type { TranslationItem } from "@/services/translations";
 import { columns } from "./columns";
-
-const LANGUAGES = [
-  { value: "en", label: "Anglais" },
-  { value: "uk", label: "Ukrainien" },
-  { value: "ar", label: "Arabe" },
-  { value: "ps", label: "Pachto" },
-  { value: "fa", label: "Persan" },
-  { value: "ru", label: "Russe" },
-  { value: "ti", label: "Tigrinya" },
-];
 
 interface TranslationsListProps {
   initialTranslations: TranslationItem[];
@@ -206,10 +197,7 @@ export function TranslationsList({
         {showLanguageFilter && (
           <BoutonFiltre
             label="Langue"
-            options={LANGUAGES.map((lang) => ({
-              label: lang.label,
-              value: lang.value,
-            }))}
+            options={TRANSLATION_LANGUAGE_OPTIONS}
             value={filters.language}
             onChange={(value) => updateFilters({ ...filters, language: value })}
           />

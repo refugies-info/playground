@@ -113,6 +113,8 @@ export interface GetDocumentsParams {
   origin?: string | null;
   /** Content families to hide, keys of EXCLUDED_CONTENT_TITLE_PATTERNS; unknown keys are ignored. */
   excludedContent?: string[];
+  /** Language codes: keeps documents with a published translation in at least one of them. */
+  translatedIn?: string[];
 }
 
 export async function getDocuments(params: GetDocumentsParams) {
@@ -135,6 +137,7 @@ export async function getDocuments(params: GetDocumentsParams) {
     modalitesEntreesSorties,
     origin,
     excludedContent = [],
+    translatedIn = [],
   } = params;
 
   const cookieStore = await cookies();
@@ -143,7 +146,12 @@ export async function getDocuments(params: GetDocumentsParams) {
   // Use the enriched view - single query with all needed data
   let query = supabase
     .from("workflows_enriched")
-    .select(DOCUMENT_LIST_SELECT, { count: "exact" });
+    .select(
+      translatedIn.length > 0
+        ? `${DOCUMENT_LIST_SELECT}, translation_records!inner(language)`
+        : DOCUMENT_LIST_SELECT,
+      { count: "exact" },
+    );
 
   // Apply filters
   if (complianceStatus) {
@@ -222,6 +230,14 @@ export async function getDocuments(params: GetDocumentsParams) {
 
   if (isSourceSystem(origin)) {
     query = query.eq("origin", origin);
+  }
+
+  // Translation records exist for every language as soon as the French version is
+  // published: only the published ones are actual translations.
+  if (translatedIn.length > 0) {
+    query = query
+      .eq("translation_records.online_status", "published")
+      .in("translation_records.language", translatedIn);
   }
 
   for (const pattern of excludedContent.flatMap(

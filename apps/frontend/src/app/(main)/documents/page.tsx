@@ -7,6 +7,7 @@ import {
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { getQueryParam } from "@/lib/search-params";
+import { TRANSLATION_LANGUAGE_OPTIONS } from "@/lib/translation-languages";
 import { type GetDocumentsParams, getDocuments } from "@/services/documents";
 import { getProfilesByRoles } from "@/services/profiles";
 import { DocumentsList } from "./documents-list";
@@ -65,6 +66,12 @@ export default async function DocumentsPage(props: PageProps) {
   );
   const dateFrom = getQueryParam(searchParams.dateFrom);
   const dateTo = getQueryParam(searchParams.dateTo);
+  const requestedLanguages = getQueryParam(searchParams.translatedIn).split(
+    ",",
+  );
+  const translatedIn = TRANSLATION_LANGUAGE_OPTIONS.map(
+    ({ value }) => value,
+  ).filter((language) => requestedLanguages.includes(language));
 
   const serviceParams: GetDocumentsParams = {
     page: currentPage,
@@ -90,6 +97,7 @@ export default async function DocumentsPage(props: PageProps) {
       searchParams.modalitesEntreesSorties,
     ),
     origin: getQueryParam(searchParams.origin),
+    translatedIn,
   };
 
   const [result, editorsList] = await Promise.all([
@@ -114,6 +122,7 @@ export default async function DocumentsPage(props: PageProps) {
       searchParams.modalitesEntreesSorties,
     ),
     origin: getQueryParam(searchParams.origin),
+    translatedIn: translatedIn.join(","),
   };
 
   return (
